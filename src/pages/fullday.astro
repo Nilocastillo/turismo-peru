@@ -1,8 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import Card from "@/components/Card.astro";
 import CategoryHeader from "@/components/CategoryHeader.astro";
+import TourGrid from "@/components/TourGrid.astro";
 import { fullday } from "@/consts/pageTitles";
 import { hasTourCategory } from "@/utils/tourCategories";
 
@@ -22,22 +22,31 @@ const canonical = "https://turismoperu.com.pe/fullday";
       title="Tours Full Day en Cusco y Perú"
       description="Reserva excursiones de un día a la Laguna Humantay, Montaña de Colores, Valle Sagrado, Maras y Moray. Consulta salidas, servicios incluidos y disponibilidad."
     />
-    <section
-      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
-      aria-label="Tours Full Day en Cusco y Perú"
-    >
-      {
-        tours.map((tour) => (
-          <Card
-            title={tour.data.seoTitle ?? tour.data.title}
-            duration={tour.data.duration}
-            category={tour.data.category}
-            href={`/tours/${tour.id}/`}
-            image={tour.data.image}
-            alt={tour.data.alt}
-          />
-        ))
-      }
+    <section class="bg-white py-14 md:py-20" aria-labelledby="fullday-tours-title">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div
+          class="mb-8 flex flex-col gap-4 border-b border-secondary/10 pb-6 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p
+              class="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-accessible"
+            >
+              Excursiones disponibles
+            </p>
+            <h2
+              id="fullday-tours-title"
+              class="mt-2 text-2xl font-semibold tracking-tight text-secondary md:text-3xl"
+            >
+              Elige tu excursión desde Cusco
+            </h2>
+          </div>
+          <p class="text-sm font-medium text-secondary/55">
+            {tours.length} {tours.length === 1 ? "opción" : "opciones"}
+          </p>
+        </div>
+
+        <TourGrid tours={tours} />
+      </div>
     </section>
   </main>
 </Layout>
