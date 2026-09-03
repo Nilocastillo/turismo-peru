@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.turismoperu.com.pe/sitemap-index.xml
+Sitemap: https://turismoperu.com.pe/sitemap-index.xml

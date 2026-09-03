@@ -19,7 +19,7 @@ interface Props {
 const siteName = "Turismo Perú Consultores";
 const fixedTitle = `Paquetes turísticos a Perú | ${siteName}`;
 
-const siteUrl = Astro.site ?? new URL("https://www.turismoperu.com.pe");
+const siteUrl = Astro.site ?? new URL("https://turismoperu.com.pe");
 
 const {
   title = fixedTitle,
@@ -89,7 +89,7 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
         description:
           "Agencia de viajes en Perú especializada en paquetes turísticos a Cusco, Machu Picchu y otros destinos del país.",
         url: siteUrl.toString(),
-        logo: "https://www.turismoperu.com.pe/tpc-logo-vertical.svg",
+        logo: "https://turismoperu.com.pe/tpc-logo-vertical.svg",
         telephone: "+51984209980",
         address: {
           "@type": "PostalAddress",

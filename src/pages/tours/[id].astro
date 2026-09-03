@@ -36,7 +36,7 @@ const categoryCrumb = categoryLinks.find(
   (item) => item.key === normalizedCategories[0],
 ) ?? { label: "Tours en Perú", href: "/", key: "tours" };
 
-const siteUrl = Astro.site ?? new URL("https://www.turismoperu.com.pe");
+const siteUrl = Astro.site ?? new URL("https://turismoperu.com.pe");
 const categoryUrl = new URL(categoryCrumb.href, siteUrl).toString();
 const tourUrl = new URL(`/tours/${id}/`, siteUrl).toString();
 const whatsappLink = `https://wa.me/51984209980?text=${encodeURIComponent(
@@ -45,7 +45,7 @@ const whatsappLink = `https://wa.me/51984209980?text=${encodeURIComponent(
 
 const { Content } = await render(tour);
 
-const canonical = `https://www.turismoperu.com.pe/tours/${id}`;
+const canonical = `https://turismoperu.com.pe/tours/${id}`;
 export const prerender = true;
 ---
 

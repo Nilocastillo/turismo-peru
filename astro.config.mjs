@@ -9,7 +9,7 @@ import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.turismoperu.com.pe",
+  site: "https://turismoperu.com.pe",
   fonts: [
     {
       name: "Outfit",
