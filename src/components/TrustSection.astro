@@ -1,0 +1,326 @@
+---
+import { Image } from "astro:assets";
+import Iso9001 from "@/assets/img-sponsor/iso9001.webp";
+import Iso14001 from "@/assets/img-sponsor/iso14001.webp";
+import Iata from "@/assets/img-sponsor/iata.webp";
+import MarcaPeru from "@/assets/img-sponsor/marcaperu.webp";
+import TripAdvisor from "@/assets/img-sponsor/tripadvisor.webp";
+import Gercetur from "@/assets/img-sponsor/gercetur.webp";
+import SafeTravels from "@/assets/img-sponsor/safetravels.webp";
+import TurismoResponsable from "@/assets/img-sponsor/turismoresponsable.webp";
+
+import GobiernoRegional from "@/assets/img-clientes/gobierno-regional-cusco.webp";
+import SedaCusco from "@/assets/img-clientes/sedacusco.webp";
+import UniversidadAndinaCusco from "@/assets/img-clientes/universidad-andina-cusco.webp";
+import MunicipalidadCusco from "@/assets/img-clientes/municipalidad-cusco.webp";
+import MunicipalidadAcopia from "@/assets/img-clientes/municipalidad-acopia.webp";
+import MunicipalidadKumpirushiato from "@/assets/img-clientes/municipalidad-kumpirushiato.webp";
+import Ktm from "@/assets/img-clientes/ktm.webp";
+import Ferreyros from "@/assets/img-clientes/ferreyros.webp";
+
+const credentials = [
+  { logo: Iso9001, alt: "ISO 9001" },
+  { logo: Iso14001, alt: "ISO 14001" },
+  { logo: Iata, alt: "IATA" },
+  { logo: MarcaPeru, alt: "Marca Perú" },
+  { logo: TripAdvisor, alt: "Tripadvisor" },
+  { logo: Gercetur, alt: "Gercetur Cusco" },
+  { logo: SafeTravels, alt: "Safe Travels" },
+  { logo: TurismoResponsable, alt: "Turismo Responsable" },
+];
+
+const clients = [
+  { logo: GobiernoRegional, alt: "Gobierno Regional de Cusco" },
+  { logo: SedaCusco, alt: "Seda Cusco" },
+  { logo: UniversidadAndinaCusco, alt: "Universidad Andina del Cusco" },
+  { logo: MunicipalidadCusco, alt: "Municipalidad Provincial del Cusco" },
+  { logo: MunicipalidadAcopia, alt: "Municipalidad Distrital de Acopia" },
+  { logo: MunicipalidadKumpirushiato, alt: "Municipalidad Distrital de Kumpirushiato" },
+  { logo: Ktm, alt: "KTM" },
+  { logo: Ferreyros, alt: "Ferreyros" },
+];
+---
+
+<section class="overflow-hidden bg-[#f3f0ea] py-20 md:py-28" aria-labelledby="trust-title">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary-accessible">
+          Respaldo
+        </p>
+        <h2 id="trust-title" class="mt-4 text-balance text-4xl font-semibold tracking-[-0.035em] text-secondary md:text-5xl">
+          Confianza que se puede verificar.
+        </h2>
+      </div>
+      <p class="max-w-xl text-base leading-relaxed text-secondary/65 lg:col-span-5 lg:col-start-8">
+        Acreditaciones, reconocimientos y organizaciones que respaldan nuestro
+        trabajo como agencia peruana.
+      </p>
+    </div>
+
+    <div class="mt-12 overflow-hidden border-y border-secondary/15 bg-white">
+      <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary/60">
+          Acreditaciones y reconocimientos
+        </p>
+        <span class="hidden text-xs text-secondary/45 sm:block" aria-hidden="true">
+          Respaldo institucional
+        </span>
+      </div>
+
+      <div
+        class="trust-marquee border-t border-secondary/10"
+        role="region"
+        aria-label="Acreditaciones y reconocimientos"
+      >
+        <div class="trust-track trust-track--credentials">
+          <div class="trust-sequence" role="list">
+            {
+              credentials.map((item) => (
+                <div class="trust-item trust-item--credential" role="listitem">
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    widths={[96, 128, 160]}
+                    sizes="(min-width: 768px) 112px, 88px"
+                    class="trust-logo max-h-14 max-w-24 object-contain sm:max-h-16 sm:max-w-28"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{item.alt}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="trust-sequence" aria-hidden="true">
+            {
+              credentials.map((item) => (
+                <div class="trust-item trust-item--credential">
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    widths={[96, 128, 160]}
+                    sizes="(min-width: 768px) 112px, 88px"
+                    class="trust-logo max-h-14 max-w-24 object-contain sm:max-h-16 sm:max-w-28"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{item.alt}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 border-t border-secondary/15 px-5 py-4 sm:px-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary/60">
+          Instituciones y empresas atendidas
+        </p>
+        <span class="hidden text-xs text-secondary/45 sm:block" aria-hidden="true">
+          Experiencia comprobable
+        </span>
+      </div>
+
+      <div
+        class="trust-marquee border-t border-secondary/10"
+        role="region"
+        aria-label="Instituciones y empresas atendidas"
+      >
+        <div class="trust-track trust-track--clients">
+          <div class="trust-sequence" role="list">
+            {
+              clients.map((item) => (
+                <div class="trust-item trust-item--client" role="listitem">
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    widths={[80, 112, 144]}
+                    sizes="(min-width: 768px) 96px, 76px"
+                    class="trust-logo max-h-12 max-w-24 object-contain sm:max-h-14 sm:max-w-28"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{item.alt}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="trust-sequence" aria-hidden="true">
+            {
+              clients.map((item) => (
+                <div class="trust-item trust-item--client">
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    widths={[80, 112, 144]}
+                    sizes="(min-width: 768px) 96px, 76px"
+                    class="trust-logo max-h-12 max-w-24 object-contain sm:max-h-14 sm:max-w-28"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{item.alt}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust-marquee {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 3rem,
+      black calc(100% - 3rem),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 3rem,
+      black calc(100% - 3rem),
+      transparent
+    );
+  }
+
+  .trust-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: trust-scroll 36s linear infinite;
+  }
+
+  .trust-track--clients {
+    animation-duration: 42s;
+    animation-direction: reverse;
+  }
+
+  .trust-marquee:hover .trust-track {
+    animation-play-state: paused;
+  }
+
+  .trust-sequence {
+    display: flex;
+  }
+
+  .trust-item {
+    display: flex;
+    width: 11.5rem;
+    flex: 0 0 11.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    border-right: 1px solid rgb(17 47 46 / 0.1);
+    padding: 1rem;
+    color: rgb(17 47 46 / 0.55);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition:
+      background-color 240ms ease,
+      color 240ms ease;
+  }
+
+  .trust-item--credential {
+    height: 8rem;
+  }
+
+  .trust-item--client {
+    height: 7.25rem;
+  }
+
+  .trust-logo {
+    transition:
+      filter 240ms ease,
+      opacity 240ms ease,
+      transform 240ms ease;
+  }
+
+  .trust-item--client .trust-logo {
+    filter: grayscale(1);
+    opacity: 0.72;
+  }
+
+  .trust-item:hover {
+    background: rgb(243 240 234 / 0.6);
+    color: rgb(17 47 46 / 0.85);
+  }
+
+  .trust-item:hover .trust-logo {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  @keyframes trust-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trust-marquee {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 1.5rem,
+        black calc(100% - 1.5rem),
+        transparent
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 1.5rem,
+        black calc(100% - 1.5rem),
+        transparent
+      );
+    }
+
+    .trust-item {
+      width: 9.5rem;
+      flex-basis: 9.5rem;
+    }
+
+    .trust-track--credentials {
+      animation-duration: 29s;
+    }
+
+    .trust-track--clients {
+      animation-duration: 34s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trust-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+      scrollbar-width: thin;
+    }
+
+    .trust-track {
+      animation: none;
+      will-change: auto;
+    }
+
+    .trust-sequence[aria-hidden="true"] {
+      display: none;
+    }
+
+    .trust-logo,
+    .trust-item {
+      transition: none;
+    }
+  }
+</style>

@@ -20,6 +20,8 @@ import { countries } from "@/consts/countries";
       aria-autocomplete="list"
       aria-controls="country-listbox"
       aria-expanded="false"
+      aria-haspopup="listbox"
+      role="combobox"
     />
 
     <!-- Icono de búsqueda -->
@@ -48,9 +50,11 @@ import { countries } from "@/consts/countries";
       class="absolute z-50 mt-1 w-full bg-white border border-gray-300 rounded-xl max-h-60 overflow-auto shadow-lg hidden"
     >
       {
-        countries.map((c) => (
+        countries.map((c, index) => (
           <li
+            id={`country-option-${index}`}
             role="option"
+            aria-selected="false"
             data-name={c.name}
             data-code={c.code}
             data-code-digits={c.code.replace(/\D/g, "")}
@@ -85,15 +89,38 @@ import { countries } from "@/consts/countries";
 
 <script>
   const initCountrySelect = () => {
-    const input = document.getElementById("country-input");
-    const list = document.getElementById("country-listbox");
-    const items = Array.from(list.querySelectorAll("li"));
-    const hidden = document.getElementById("country-hidden");
-    const hiddenName = document.getElementById("country-name-hidden");
-    const whatsappInput = document.getElementById("whatsapp");
+    const input = document.querySelector<HTMLInputElement>("#country-input");
+    const list = document.querySelector<HTMLUListElement>("#country-listbox");
+    const hidden = document.querySelector<HTMLInputElement>("#country-hidden");
+    const hiddenName = document.querySelector<HTMLInputElement>(
+      "#country-name-hidden",
+    );
+    const whatsappInput = document.querySelector<HTMLInputElement>("#whatsapp");
+
+    if (!input || !list || !hidden || !hiddenName) return;
+
+    const items = Array.from(
+      list.querySelectorAll<HTMLLIElement>("[role='option']"),
+    );
 
     let filtered = items;
     let idx = -1;
+
+    const clearActive = () => {
+      input.removeAttribute("aria-activedescendant");
+      items.forEach((item) => {
+        item.classList.remove("bg-blue-50");
+        item.setAttribute("aria-selected", "false");
+      });
+    };
+
+    const setActive = (item: HTMLLIElement) => {
+      clearActive();
+      item.classList.add("bg-blue-50");
+      item.setAttribute("aria-selected", "true");
+      input.setAttribute("aria-activedescendant", item.id);
+      item.scrollIntoView({ block: "nearest" });
+    };
 
     const show = () => {
       list.classList.remove("hidden");
@@ -107,10 +134,7 @@ import { countries } from "@/consts/countries";
       clearActive();
     };
 
-    const clearActive = () =>
-      items.forEach((el) => el.classList.remove("bg-blue-50"));
-
-    function filter(q) {
+    function filter(q: string) {
       const s = (q || "").trim().toLowerCase();
 
       if (!s) {
@@ -121,8 +145,8 @@ import { countries } from "@/consts/countries";
       }
 
       filtered = items.filter((it) => {
-        const name = it.dataset.name.toLowerCase();
-        const code = it.dataset.code.toLowerCase();
+        const name = it.dataset.name?.toLowerCase() ?? "";
+        const code = it.dataset.code?.toLowerCase() ?? "";
         // Buscar tanto en nombre como en código
         return name.includes(s) || code.includes(s);
       });
@@ -145,6 +169,8 @@ import { countries } from "@/consts/countries";
         const code = li.dataset.code;
         const codeDigits = li.dataset.codeDigits;
         const flag = li.dataset.flag;
+
+        if (!name || !code || !codeDigits || !flag) return;
 
         // Mostrar en el input visible
         input.value = `${flag} ${name} ${code}`;
@@ -170,13 +196,12 @@ import { countries } from "@/consts/countries";
     });
 
     // Eventos del input
-    input.addEventListener("input", (e) => {
-      // Limpiar selección si el usuario borra
-      if (!e.target.value.trim()) {
-        hidden.value = "";
-        hiddenName.value = "";
-      }
-      filter(e.target.value);
+    input.addEventListener("input", () => {
+      // Todo cambio manual invalida la selección anterior.
+      hidden.value = "";
+      hiddenName.value = "";
+      hidden.dispatchEvent(new Event("change", { bubbles: true }));
+      filter(input.value);
     });
 
     input.addEventListener("focus", () => {
@@ -196,24 +221,16 @@ import { countries } from "@/consts/countries";
       if (e.key === "ArrowDown") {
         e.preventDefault();
         idx = Math.min(idx + 1, filtered.length - 1);
-        clearActive();
         const el = filtered[idx];
-        if (el) {
-          el.classList.add("bg-blue-50");
-          el.scrollIntoView({ block: "nearest" });
-        }
+        if (el) setActive(el);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         idx = Math.max(idx - 1, 0);
-        clearActive();
         const el = filtered[idx];
-        if (el) {
-          el.classList.add("bg-blue-50");
-          el.scrollIntoView({ block: "nearest" });
-        }
+        if (el) setActive(el);
       } else if (e.key === "Enter") {
         e.preventDefault();
-        const el = filtered[idx] >= 0 ? filtered[idx] : filtered[0];
+        const el = idx >= 0 ? filtered[idx] : filtered[0];
         if (el) el.click();
       } else if (e.key === "Escape") {
         hide();

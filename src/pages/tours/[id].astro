@@ -2,9 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
-import WhatsAppButton from "@/components/WhatsAppButton.astro";
-
-import { fixedTitle } from "@/consts/pageTitles";
+import Schema from "@/components/Schema.astro";
 
 const { id } = Astro.params;
 if (!id) return Astro.redirect("/404");
@@ -21,6 +19,29 @@ export async function getStaticPaths() {
 const { tour } = Astro.props;
 const { data } = tour;
 const { title, duration, location, departure, description, image, alt, category } = data;
+const seoTitle = data.seoTitle ?? `${title} | Tour en Perú`;
+const seoDescription = data.seoDescription ?? description;
+const seoH1 = data.seoH1 ?? title;
+
+const categoryLinks = [
+  { key: "cultural", label: "Paquetes culturales", href: "/cultural/" },
+  { key: "aventura", label: "Tours de aventura", href: "/aventura/" },
+  { key: "full day", label: "Tours Full Day", href: "/fullday/" },
+  { key: "lujo", label: "Viajes de lujo", href: "/lujo/" },
+];
+const normalizedCategories = category
+  .split("/")
+  .map((value) => value.trim().toLocaleLowerCase("es-PE"));
+const categoryCrumb = categoryLinks.find(
+  (item) => item.key === normalizedCategories[0],
+) ?? { label: "Tours en Perú", href: "/", key: "tours" };
+
+const siteUrl = Astro.site ?? new URL("https://www.turismoperu.com.pe");
+const categoryUrl = new URL(categoryCrumb.href, siteUrl).toString();
+const tourUrl = new URL(`/tours/${id}/`, siteUrl).toString();
+const whatsappLink = `https://wa.me/51984209980?text=${encodeURIComponent(
+  `Hola, quiero consultar disponibilidad para: ${seoH1}`,
+)}`;
 
 const { Content } = await render(tour);
 
@@ -29,15 +50,43 @@ export const prerender = true;
 ---
 
 <Layout
-  title={`${title} | ${fixedTitle}`}
-  description={description}
+  title={seoTitle}
+  description={seoDescription}
   canonical={canonical}
+  ogImage={image.src}
+  ogImageAlt={alt}
 >
-  <main>
+  <main id="main-content">
+    <Schema
+      type="BreadcrumbList"
+      data={{
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: siteUrl.toString(),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: categoryCrumb.label,
+            item: categoryUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: seoH1,
+            item: tourUrl,
+          },
+        ],
+      }}
+    />
+
     <!-- Hero editorial -->
     <section
       id="tour-hero"
-      class="relative w-full h-[55vh] md:h-[65vh] pt-16 md:pt-20 overflow-hidden"
+      class="relative w-full h-[55vh] md:h-[65vh] pt-[88px] overflow-hidden"
     >
       <!-- Parallax container -->
       <div class="absolute inset-0 overflow-hidden">
@@ -46,7 +95,7 @@ export const prerender = true;
             <Image
               src={image}
               alt={alt}
-              widths={[640, 1024, 1440, 1920]}
+              widths={[320, 480, 640, 828, 1024, 1280, 1440]}
               sizes="100vw"
               id="tour-hero-image"
               class="absolute inset-0 w-full h-[120%] -top-[10%] object-cover will-change-transform"
@@ -75,26 +124,132 @@ export const prerender = true;
         <h1
           class="text-balance text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white drop-shadow-lg"
         >
-          {title}
+          {seoH1}
         </h1>
-        <p
-          class="text-sm md:text-base text-white/80 mt-5 flex items-center gap-2 justify-center flex-wrap"
-        >
-          <span>{duration}</span>
-          <span>{location}</span>
-          <span>{departure}</span>
-        </p>
+      </div>
+    </section>
+
+    <!-- Breadcrumb inmediatamente después de la imagen -->
+    <div class="border-b border-secondary/10 bg-white">
+      <nav
+        class="mx-auto flex min-h-14 max-w-7xl items-center px-4 sm:px-6 lg:px-8"
+        aria-label="Miga de pan"
+      >
+        <ol class="flex min-w-0 items-center gap-2 text-xs font-medium sm:text-sm">
+          <li class="shrink-0">
+            <a
+              href="/"
+              class="text-secondary/55 transition-colors hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accessible"
+            >
+              Inicio
+            </a>
+          </li>
+          <li class="text-secondary/25" aria-hidden="true">
+            <svg class="size-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </li>
+          <li class="shrink-0">
+            <a
+              href={categoryCrumb.href}
+              class="text-secondary/55 transition-colors hover:text-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accessible"
+            >
+              {categoryCrumb.label}
+            </a>
+          </li>
+          <li class="text-secondary/25" aria-hidden="true">
+            <svg class="size-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </li>
+          <li class="min-w-0 truncate text-secondary/80" aria-current="page">
+            {seoH1}
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Datos principales en una sola franja -->
+    <section class="border-b border-secondary/10 bg-[#f6f3ed]" aria-label="Información del tour">
+      <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div class="overflow-hidden border border-secondary/12 bg-white lg:grid lg:grid-cols-[minmax(0,1fr)_15rem]">
+          <dl class="grid grid-cols-2 md:grid-cols-4">
+            <div class="border-b border-r border-secondary/10 px-4 py-4 md:border-b-0 sm:px-5">
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-accessible">Duración</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-secondary">{duration}</dd>
+            </div>
+            <div class="border-b border-secondary/10 px-4 py-4 md:border-b-0 md:border-r sm:px-5">
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-accessible">Destino</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-secondary">{location}</dd>
+            </div>
+            <div class="border-r border-secondary/10 px-4 py-4 sm:px-5">
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-accessible">Salidas</dt>
+              <dd class="mt-1.5 text-sm font-semibold text-secondary">{departure}</dd>
+            </div>
+            <div class="px-4 py-4 sm:px-5">
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-accessible">Tipo de viaje</dt>
+              <dd class="mt-1.5 text-sm font-semibold capitalize text-secondary">{category}</dd>
+            </div>
+          </dl>
+
+          <div class="border-t border-secondary/10 lg:border-l lg:border-t-0">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex min-h-14 h-full items-center justify-center gap-2 px-5 text-sm font-semibold text-primary-accessible transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary-accessible"
+            >
+              Consultar disponibilidad
+              <svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Contenido editorial -->
-    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <Content />
+    <section class="bg-white" aria-label="Detalle del viaje">
+      <article
+        id="contenido-tour"
+        class="tour-content mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20"
+      >
+        <Content />
+      </article>
+    </section>
 
-      <div class="mt-12 pt-8 border-t border-secondary/10">
-        <WhatsAppButton />
+    <!-- Cierre de conversión antes del footer -->
+    <section class="border-y border-secondary/10 bg-[#f3f0ea]" aria-labelledby="tour-contact-title">
+      <div class="mx-auto grid max-w-7xl gap-7 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:items-center lg:px-8">
+        <div class="lg:col-span-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-accessible">
+            Planifica tu viaje
+          </p>
+          <h2
+            id="tour-contact-title"
+            class="mt-3 text-balance text-3xl font-semibold tracking-[-0.025em] text-secondary md:text-4xl"
+          >
+            ¿Listo para organizar este tour?
+          </h2>
+          <p class="mt-3 max-w-xl text-base leading-relaxed text-secondary/65">
+            Cuéntanos tus fechas y el número de viajeros. Prepararemos una propuesta adaptada para ti.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:col-start-9 lg:flex lg:justify-end">
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex min-h-14 w-full items-center justify-center gap-3 bg-primary px-7 text-sm font-semibold text-white shadow-md shadow-primary/15 transition-colors hover:bg-primary-accessible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accessible sm:w-auto"
+          >
+            Consultar disponibilidad
+            <span class="text-lg leading-none transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-    </article>
+    </section>
   </main>
 </Layout>
 
@@ -129,3 +284,27 @@ export const prerender = true;
     initTourHero();
   }
 </script>
+
+<style>
+  :global(.tour-content > p) {
+    max-width: 72ch;
+    color: rgb(13 23 37 / 0.72);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  :global(.tour-content > p + p) {
+    margin-top: 1rem;
+  }
+
+  :global(.tour-content > section) {
+    scroll-margin-top: 7rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tour-hero-image {
+      transform: none !important;
+    }
+  }
+</style>

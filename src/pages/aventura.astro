@@ -5,31 +5,32 @@ import Card from "@/components/Card.astro";
 import CategoryHeader from "@/components/CategoryHeader.astro";
 
 import { aventura } from "@/consts/pageTitles";
+import { hasTourCategory } from "@/utils/tourCategories";
 
 const tours = (await getCollection("tours")).filter(
-  (tour) => tour.data.category.toLowerCase() === "aventura"
+  (tour) => hasTourCategory(tour.data.category, "aventura"),
 );
 
 const description =
-  "Explora Perú con nuestros tours de aventura: trekking, montañas, lagunas y experiencias únicas en contacto con la naturaleza.";
+  "Cotiza tours de aventura en Perú y Machu Picchu: Camino Inca, Ausangate, ciclismo, parapente y trekking con itinerarios organizados desde Cusco.";
 const canonical = "https://www.turismoperu.com.pe/aventura";
 ---
 
 <Layout title={aventura} description={description} canonical={canonical}>
-  <main>
+  <main id="main-content">
     <CategoryHeader
-      label="AVENTURA"
-      title="Experiencias de Aventura en Perú"
-      description="Ofrecemos una amplia variedad de experiencias como Tours de Aventura, Trekking en Perú, Senderismo en los Andes, Rafting y Kayak, Ciclismo, Rutas en Valle Sagrado, Aventura Extrema, Eco-Aventura y la oportunidad de Explorar Machu Picchu."
+      label="PAQUETES Y TREKKING"
+      title="Tours de aventura en Perú y Machu Picchu"
+      description="Elige entre Camino Inca, Ausangate, ciclismo, parapente y viajes de aventura que combinan Cusco con Machu Picchu. Revisa cada itinerario y solicita una cotización personalizada."
     />
     <section
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
-      aria-label="Tours de Aventura"
+      aria-label="Tours de aventura en Perú y Machu Picchu"
     >
       {
         tours.map((tour) => (
           <Card
-            title={tour.data.title}
+            title={tour.data.seoTitle ?? tour.data.title}
             duration={tour.data.duration}
             category={tour.data.category}
             href={`/tours/${tour.id}/`}

@@ -2,37 +2,97 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/Hero.astro";
 import CodigoEsna from "@/components/CodigoEsna.astro";
-import Sponsor from "@/components/Sponsor.astro";
-import Clientes from "@/components/Clientes.astro";
+import TrustSection from "@/components/TrustSection.astro";
+import HomeTourCategory from "@/components/HomeTourCategory.astro";
 
 import { getCollection } from "astro:content";
-import CulturalBento from "@/components/CulturalBento.astro";
 
 const tours = await getCollection("tours");
-const culturalTours = tours.filter((t) => t.data.category === "cultural");
+const selectTours = (ids: string[]) =>
+  ids.flatMap((id) => {
+    const tour = tours.find((entry) => entry.id === id);
+    return tour ? [tour] : [];
+  });
+
+const categorySections = [
+  {
+    id: "paquetes-culturales",
+    label: "Paquetes turísticos",
+    title: "Viajes culturales por Perú",
+    description:
+      "Circuitos organizados por Cusco, Machu Picchu y los destinos culturales más importantes del país.",
+    href: "/cultural",
+    cta: "Ver más paquetes",
+    surface: "white" as const,
+    tours: selectTours([
+      "peru-milenar-11-dias",
+      "cusco-express-3-dias",
+      "cusco-milenar-5-dias",
+    ]),
+  },
+  {
+    id: "tours-aventura",
+    label: "Aventura",
+    title: "Rutas para vivir los Andes",
+    description:
+      "Trekking, montaña y experiencias diferentes para conocer Cusco y Machu Picchu de una forma más activa.",
+    href: "/aventura",
+    cta: "Ver más aventura",
+    surface: "warm" as const,
+    tours: selectTours([
+      "camino-inca-clasico-6-dias",
+      "cusco-con-skylodge-5-dias",
+      "aventura-ausangate-laguna-9-dias",
+    ]),
+  },
+  {
+    id: "tours-full-day",
+    label: "Tours Full Day",
+    title: "Excursiones de un día desde Cusco",
+    description:
+      "Salidas organizadas a montañas, lagunas y sitios arqueológicos para complementar tu viaje por Perú.",
+    href: "/fullday",
+    cta: "Ver más Full Day",
+    surface: "white" as const,
+    tours: selectTours([
+      "laguna-humantay",
+      "vinicunca",
+      "valle-sagrado",
+    ]),
+  },
+  {
+    id: "paquetes-lujo",
+    label: "Viajes premium",
+    title: "Experiencias de lujo en Perú",
+    description:
+      "Hoteles seleccionados, servicios premium y propuestas especiales para recorrer Perú con mayor comodidad.",
+    href: "/lujo",
+    cta: "Ver más viajes de lujo",
+    surface: "warm" as const,
+    tours: selectTours([
+      "machu-picchu-deluxe",
+      "cusco-con-skylodge-5-dias",
+      "lineas-nazca-machupicchu-9-dias",
+    ]),
+  },
+];
 
 export const prerender = true;
 ---
 
 <Layout
-  title="Turismo Perú Consultores - Agencia de Viajes en Perú y Machu Picchu"
-  description="Agencia de viajes en Perú con experiencias auténticas. Viajes a Machu Picchu, Cusco, Lima y Amazonía. Turismo sostenible y personalizado."
+  title="Paquetes turísticos a Perú y Machu Picchu | Turismo Perú"
+  description="Cotiza paquetes turísticos a Perú con hoteles, traslados, tours y entradas a Machu Picchu. Atención para viajeros de México, Colombia y Latinoamérica."
   canonical="https://www.turismoperu.com.pe/"
 >
   <main id="main-content">
     <Hero />
     <CodigoEsna />
-    <section class="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <div class="w-16 h-px bg-primary mx-auto mb-6 animate-fade-in" />
-      <div class="text-center">
-        <span class="block text-xs font-semibold uppercase tracking-[0.3em] text-primary-accessible/60 mb-3 animate-fade-in-up">EXPERIENCIAS</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-secondary animate-fade-in-up delay-[100ms]">
-          Tours Culturales
-        </h2>
-      </div>
-      <CulturalBento tours={culturalTours.slice(0, 5)} />
-    </section>
-    <Sponsor />
-    <Clientes />
+    {
+      categorySections.map((section) => (
+        <HomeTourCategory {...section} />
+      ))
+    }
+    <TrustSection />
   </main>
 </Layout>

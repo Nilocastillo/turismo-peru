@@ -4,31 +4,32 @@ import { getCollection } from "astro:content";
 import Card from "@/components/Card.astro";
 import CategoryHeader from "@/components/CategoryHeader.astro";
 import { cultural } from "@/consts/pageTitles";
+import { hasTourCategory } from "@/utils/tourCategories";
 
 const tours = (await getCollection("tours")).filter(
-  (tour) => tour.data.category.toLowerCase() === "cultural"
+  (tour) => hasTourCategory(tour.data.category, "cultural"),
 );
 
 const description =
-  "Descubre la riqueza cultural del Perú con tours que incluyen Cusco, Machu Picchu y experiencias auténticas en comunidades y sitios históricos.";
+  "Explora paquetes a Cusco y Machu Picchu con hoteles, traslados, tours guiados y entradas según el itinerario. Cotiza un viaje personalizado por Perú.";
 const canonical = "https://www.turismoperu.com.pe/cultural";
 ---
 
 <Layout title={cultural} description={description} canonical={canonical}>
-  <main>
+  <main id="main-content">
     <CategoryHeader
-      label="CULTURAL"
-      title="Experiencias Culturales en Perú"
-      description="Sumérgete en nuestras Experiencias Culturales, Arte y Tradición, Patrimonio Inca, Tours Guiados, Museos, Cultura Andina, Tradiciones Vivas, Festividades Locales y la impresionante Arquitectura Colonial."
+      label="PAQUETES TURÍSTICOS"
+      title="Paquetes a Cusco y Machu Picchu"
+      description="Compara itinerarios de 3 a 14 días por Cusco, Machu Picchu, Lima, Nazca, Arequipa y el lago Titicaca. Consulta qué incluye cada viaje y cotiza una opción a tu medida."
     />
     <section
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
-      aria-label="Tours Culturales"
+      aria-label="Paquetes turísticos a Cusco y Machu Picchu"
     >
       {
         tours.map((tour) => (
           <Card
-            title={tour.data.title}
+            title={tour.data.seoTitle ?? tour.data.title}
             duration={tour.data.duration}
             category={tour.data.category}
             href={`/tours/${tour.id}/`}

@@ -6,18 +6,18 @@ import { reservas } from "@/consts/pageTitles";
 const formAction = "https://formspree.io/f/xkgqkwgj";
 const whatsappAgency = "51984209980";
 const description =
-  "Reserva tu tren a Machu Picchu (Inca Rail o Perú Rail), elige tu circuito y asegura tu experiencia de forma rápida y segura.";
+  "Solicita entradas y tren a Machu Picchu, elige circuito, fecha y horario, y recibe asistencia para coordinar tu reserva por correo o WhatsApp.";
 const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
 ---
 
 <Layout title={reservas} description={description} canonical={canonical}>
-  <main class="max-w-3xl mx-auto px-4 py-10 mt-24 md:mt-48">
+  <main id="main-content" class="max-w-3xl mx-auto px-4 py-10 mt-24 md:mt-48">
     <h1 class="text-3xl md:text-4xl font-bold text-center mb-6 text-gray-800">
-      Reserva fácil a Machu Picchu
+      Reserva entradas y tren a Machu Picchu
     </h1>
     <p class="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-12">
-      Completa el formulario para reservar tu tren, seleccionar tu circuito y
-      recibir confirmación personalizada en tu correo o WhatsApp.
+      Completa el formulario para solicitar disponibilidad de entradas, elegir
+      tu circuito y coordinar el tren con atención por correo o WhatsApp.
     </p>
 
     <!-- Toast de notificaciones -->
@@ -174,8 +174,8 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
           <option value="Circuito 2 – Circuito clásico"
             >Circuito 2 – Circuito clásico</option
           >
-          <option value="Circuito 3 – Machupicchu realeza"
-            >Circuito 3 – Machupicchu realeza</option
+          <option value="Circuito 3 – Machu Picchu Realeza"
+            >Circuito 3 – Machu Picchu Realeza</option
           >
         </select>
       </div>
@@ -245,28 +245,65 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
 
   <script>
     const initEasyMachupicchuForm = () => {
-      const form = document.getElementById("reservationForm");
-      const submitBtn = document.getElementById("submitBtn");
-      const submitText = document.getElementById("submitText");
-      const submitIcon = document.getElementById("submitIcon");
-      const whatsappBtn = document.getElementById("whatsappBtn");
-      const whatsappText = document.getElementById("whatsappText");
-      const whatsappIcon = document.getElementById("whatsappIcon");
-      const trainSelect = document.getElementById("train");
-      const serviceSelect = document.getElementById("service");
-      const countryHidden = document.getElementById("country-hidden");
-      const countryNameHidden = document.getElementById("country-name-hidden");
-      const whatsappInput = document.getElementById("whatsapp");
-      const countryCodeDisplay = document.getElementById("countryCodeDisplay");
+      const form = document.querySelector<HTMLFormElement>("#reservationForm")!;
+      const nameInput = document.querySelector<HTMLInputElement>("#name")!;
+      const emailInput = document.querySelector<HTMLInputElement>("#email")!;
+      const messageInput = document.querySelector<HTMLTextAreaElement>("#message")!;
+      const circuitSelect = document.querySelector<HTMLSelectElement>("#circuit")!;
+      const submitBtn = document.querySelector<HTMLButtonElement>("#submitBtn")!;
+      const submitText = document.querySelector<HTMLElement>("#submitText")!;
+      const submitIcon = document.querySelector<SVGElement>("#submitIcon")!;
+      const whatsappBtn = document.querySelector<HTMLButtonElement>("#whatsappBtn")!;
+      const whatsappText = document.querySelector<HTMLElement>("#whatsappText")!;
+      const whatsappIcon = document.querySelector<SVGElement>("#whatsappIcon")!;
+      const trainSelect = document.querySelector<HTMLSelectElement>("#train")!;
+      const serviceSelect = document.querySelector<HTMLSelectElement>("#service")!;
+      const countryHidden = document.querySelector<HTMLInputElement>("#country-hidden")!;
+      const countryNameHidden = document.querySelector<HTMLInputElement>(
+        "#country-name-hidden",
+      )!;
+      const whatsappInput = document.querySelector<HTMLInputElement>("#whatsapp")!;
+      const countryCodeDisplay = document.querySelector<HTMLInputElement>(
+        "#countryCodeDisplay",
+      )!;
 
       // Sistema de notificaciones Toast
-      const toast = document.getElementById("toast");
-      const toastTitle = document.getElementById("toast-title");
-      const toastMessage = document.getElementById("toast-message");
-      const toastIcon = document.getElementById("toast-icon");
-      const toastClose = document.getElementById("toast-close");
+      const toast = document.querySelector<HTMLElement>("#toast")!;
+      const toastTitle = document.querySelector<HTMLElement>("#toast-title")!;
+      const toastMessage = document.querySelector<HTMLElement>("#toast-message")!;
+      const toastIcon = document.querySelector<HTMLElement>("#toast-icon")!;
+      const toastClose = document.querySelector<HTMLButtonElement>("#toast-close")!;
 
-      function showToast(type, title, message) {
+      if (
+        !form ||
+        !nameInput ||
+        !emailInput ||
+        !messageInput ||
+        !circuitSelect ||
+        !submitBtn ||
+        !submitText ||
+        !submitIcon ||
+        !whatsappBtn ||
+        !whatsappText ||
+        !whatsappIcon ||
+        !trainSelect ||
+        !serviceSelect ||
+        !countryHidden ||
+        !countryNameHidden ||
+        !whatsappInput ||
+        !countryCodeDisplay ||
+        !toast ||
+        !toastTitle ||
+        !toastMessage ||
+        !toastIcon ||
+        !toastClose
+      ) {
+        return;
+      }
+
+      type ToastType = "success" | "error" | "warning" | "info";
+
+      function showToast(type: ToastType, title: string, message: string) {
         const icons = {
           success: `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -311,7 +348,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
       toastClose.addEventListener("click", hideToast);
 
       // Servicios por compañía
-      const services = {
+      const services: Record<string, readonly string[]> = {
         "Peru Rail": [
           "Expedition",
           "Vistadome",
@@ -326,27 +363,14 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
         ],
       };
 
-      // Observar cambios en el código de país
-      const observer = new MutationObserver(() => {
-        const code = countryHidden?.value || "51";
+      countryHidden.addEventListener("change", () => {
+        const code = countryHidden.value || "51";
         countryCodeDisplay.value = `+${code}`;
       });
 
-      if (countryHidden) {
-        observer.observe(countryHidden, {
-          attributes: true,
-          attributeFilter: ["value"],
-        });
-
-        countryHidden.addEventListener("change", () => {
-          const code = countryHidden.value || "51";
-          countryCodeDisplay.value = `+${code}`;
-        });
-      }
-
       // Cambiar servicios dinámicamente
-      trainSelect.addEventListener("change", (e) => {
-        const company = e.target.value;
+      trainSelect.addEventListener("change", () => {
+        const company = trainSelect.value;
         serviceSelect.innerHTML =
           '<option value="">Selecciona servicio...</option>';
 
@@ -375,19 +399,19 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
       });
 
       // Solo permitir números en WhatsApp
-      whatsappInput.addEventListener("input", (e) => {
-        e.target.value = e.target.value.replace(/\D/g, "");
+      whatsappInput.addEventListener("input", () => {
+        whatsappInput.value = whatsappInput.value.replace(/\D/g, "");
       });
 
       // Función de validación reutilizable
       function validateForm() {
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const countryName = countryNameHidden?.value || "";
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const countryName = countryNameHidden.value;
         const whatsapp = whatsappInput.value.trim();
-        const train = form.train.value;
-        const service = form.service.value;
-        const circuit = form.circuit.value;
+        const train = trainSelect.value;
+        const service = serviceSelect.value;
+        const circuit = circuitSelect.value;
 
         if (!name) {
           showToast(
@@ -395,7 +419,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             "Campo requerido",
             "Por favor ingresa tu nombre completo.",
           );
-          form.name.focus();
+          nameInput.focus();
           return false;
         }
 
@@ -405,7 +429,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             "Campo requerido",
             "Por favor ingresa tu correo electrónico.",
           );
-          form.email.focus();
+          emailInput.focus();
           return false;
         }
 
@@ -416,7 +440,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             "Email inválido",
             "Por favor ingresa un correo electrónico válido.",
           );
-          form.email.focus();
+          emailInput.focus();
           return false;
         }
 
@@ -426,7 +450,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             "Campo requerido",
             "Por favor selecciona tu país.",
           );
-          document.getElementById("country-input")?.focus();
+          document.querySelector<HTMLInputElement>("#country-input")?.focus();
           return false;
         }
 
@@ -476,7 +500,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             "Campo requerido",
             "Por favor selecciona el circuito.",
           );
-          form.circuit.focus();
+          circuitSelect.focus();
           return false;
         }
 
@@ -484,12 +508,12 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
           name,
           email,
           countryName,
-          countryCode: countryHidden?.value || "",
+          countryCode: countryHidden.value,
           whatsapp,
           train,
           service,
           circuit,
-          message: form.message?.value.trim() || "",
+          message: messageInput.value.trim(),
         };
       }
 
@@ -531,7 +555,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
           // Simular pequeño delay para mejor UX
           await new Promise((resolve) => setTimeout(resolve, 500));
 
-          window.open(waUrl, "_blank");
+          window.open(waUrl, "_blank", "noopener,noreferrer");
 
           showToast(
             "success",
@@ -564,15 +588,12 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
           </svg>`;
           submitText.textContent = "Enviando...";
 
-          // Crear campo oculto con número completo
-          const fullNumber = document.createElement("input");
-          fullNumber.type = "hidden";
-          fullNumber.name = "whatsapp_full";
-          fullNumber.value = `+${data.countryCode} ${data.whatsapp}`;
-          form.appendChild(fullNumber);
-
           // Enviar formulario
           const formData = new FormData(form);
+          formData.set(
+            "whatsapp_full",
+            `+${data.countryCode} ${data.whatsapp}`,
+          );
           const response = await fetch(form.action, {
             method: "POST",
             body: formData,
@@ -590,6 +611,7 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
 
             // Limpiar formulario
             form.reset();
+            countryCodeDisplay.value = "+51";
             serviceSelect.disabled = true;
             serviceSelect.innerHTML =
               '<option value="">Primero selecciona una compañía...</option>';
@@ -597,15 +619,23 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
             // Scroll al inicio
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
-            const errorData = await response.json();
-            throw new Error(errorData.error || "Error al enviar el formulario");
+            const errorData: unknown = await response.json();
+            const reason =
+              typeof errorData === "object" &&
+              errorData !== null &&
+              "error" in errorData &&
+              typeof errorData.error === "string"
+                ? errorData.error
+                : "Error al enviar el formulario";
+            throw new Error(reason);
           }
         } catch (error) {
           showToast(
             "error",
             "Error al enviar",
-            error.message ||
-              "Hubo un problema al enviar tu reserva. Por favor intenta nuevamente o usa el botón de WhatsApp.",
+            error instanceof Error
+              ? error.message
+              : "Hubo un problema al enviar tu reserva. Por favor intenta nuevamente o usa el botón de WhatsApp.",
           );
         } finally {
           submitBtn.disabled = false;
@@ -618,12 +648,12 @@ const canonical = "https://www.turismoperu.com.pe/easy-machupicchu";
       });
 
       // Prevenir envío con Enter en campos de texto
-      form.addEventListener("keypress", (e) => {
+      form.addEventListener("keydown", (e) => {
+        const target = e.target;
         if (
           e.key === "Enter" &&
-          e.target.type !== "submit" &&
-          e.target.type !== "textarea" &&
-          e.target.tagName !== "BUTTON"
+          target instanceof HTMLInputElement &&
+          target.type !== "submit"
         ) {
           e.preventDefault();
         }

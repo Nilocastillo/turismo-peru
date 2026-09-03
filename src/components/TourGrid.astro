@@ -1,0 +1,26 @@
+---
+import Card from "@/components/Card.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  tours: CollectionEntry<"tours">[];
+}
+
+const { tours } = Astro.props as Props;
+---
+
+<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+  {
+    tours.map((tour) => (
+      <Card
+        title={tour.data.seoTitle ?? tour.data.title}
+        duration={tour.data.duration}
+        category={tour.data.category}
+        href={`/tours/${tour.id}/`}
+        image={tour.data.image}
+        alt={tour.data.alt}
+        headingLevel="h3"
+      />
+    ))
+  }
+</div>

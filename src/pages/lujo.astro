@@ -4,31 +4,32 @@ import { getCollection } from "astro:content";
 import Card from "@/components/Card.astro";
 import CategoryHeader from "@/components/CategoryHeader.astro";
 import { lujo } from "@/consts/pageTitles";
+import { hasTourCategory } from "@/utils/tourCategories";
 
 const tours = (await getCollection("tours")).filter(
-  (tour) => tour.data.category.toLowerCase() === "lujo"
+  (tour) => hasTourCategory(tour.data.category, "lujo"),
 );
 
 const description =
-  "Viva el Perú en su máxima expresión con viajes de lujo: tren Hiram Bingham, hoteles 5 estrellas y experiencias personalizadas en Machu Picchu y Cusco.";
+  "Cotiza paquetes de lujo a Machu Picchu y Cusco con hoteles seleccionados, tren Hiram Bingham, visitas privadas y atención personalizada.";
 const canonical = "https://www.turismoperu.com.pe/lujo";
 ---
 
 <Layout title={lujo} description={description} canonical={canonical}>
-  <main>
+  <main id="main-content">
     <CategoryHeader
-      label="LUJO"
-      title="Experiencias de Lujo en Perú"
-      description="Disfruta de Tours de Lujo, Experiencia Exclusiva, Hoteles Premium, el Tren Hiram Bingham, Gastronomía de primer nivel, Experiencia VIP, Suites y Confort, Viaje Privado, Servicios Exclusivos y total Relax y Bienestar."
+      label="VIAJES PREMIUM"
+      title="Paquetes de lujo a Machu Picchu y Cusco"
+      description="Viaja con hoteles seleccionados, tren Hiram Bingham, recorridos privados y asistencia personalizada. Solicita una propuesta de lujo adaptada a tus fechas."
     />
     <section
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
-      aria-label="Tours de Lujo"
+      aria-label="Paquetes de lujo a Machu Picchu y Cusco"
     >
       {
         tours.map((tour) => (
           <Card
-            title={tour.data.title}
+            title={tour.data.seoTitle ?? tour.data.title}
             duration={tour.data.duration}
             category={tour.data.category}
             href={`/tours/${tour.id}/`}

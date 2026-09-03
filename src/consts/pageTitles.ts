@@ -1,6 +1,5 @@
-export const fixedTitle: string = `Turismo Perú Consultores - Agencia de Viajes en Perú y Machu Picchu`;
-export const aventura: string = `Tours de aventura - ${fixedTitle}`;
-export const cultural: string = `Tours culturales - ${fixedTitle}`;
-export const lujo: string = `Tours de lujo - ${fixedTitle}`;
-export const reservas: string = `Reserva tu entrada y tren a Machu Picchu - ${fixedTitle}`;
-export const fullday: string = `Tours Full Day en Perú - ${fixedTitle}`;
+export const aventura = "Tours de aventura en Perú y Machu Picchu | Turismo Perú";
+export const cultural = "Paquetes a Cusco y Machu Picchu | Turismo Perú";
+export const lujo = "Paquetes de lujo a Machu Picchu | Turismo Perú";
+export const reservas = "Entradas y tren a Machu Picchu | Reserva fácil";
+export const fullday = "Tours Full Day en Cusco y Perú | Turismo Perú";

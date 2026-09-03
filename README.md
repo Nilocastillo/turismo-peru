@@ -1,47 +1,46 @@
-# Astro Starter Kit: Basics
+# Turismo Perú Consultores
+
+Sitio estático de la agencia, construido con Astro 7, Tailwind CSS 4 y colecciones de contenido. Incluye categorías de tours, fichas dinámicas, reservas y datos estructurados.
+
+## Desarrollo
+
+Requiere [Bun](https://bun.com/).
 
 ```sh
-bun create astro@latest -- --template basics
+bun install
+bun run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Antes de publicar:
 
-## 🚀 Project Structure
+```sh
+bun run check
+bun run build
+bun run preview
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+.
+├── src/
+│   ├── assets/          # Imágenes procesadas y optimizadas por Astro
+│   ├── components/      # Componentes compartidos
+│   ├── content/tours/   # Contenido de cada tour
+│   ├── layouts/         # Documento HTML y metadatos globales
+│   ├── pages/           # Rutas del sitio
+│   ├── styles/          # Estilos globales y tema Tailwind
+│   └── utils/           # Utilidades de categorías y contenido
+└── source-media/        # Fuentes pesadas no publicadas (video original)
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Markdown y MDX
 
-## 🧞 Commands
+La colección `tours` acepta archivos `.md` y `.mdx`:
 
-All commands are run from the root of the project, from a terminal:
+- Usa `.md` cuando el contenido solo necesite Markdown y elementos HTML. Astro los procesa de forma nativa.
+- Usa `.mdx` cuando el contenido necesite importar componentes Astro, como `ItineraryDay`, `H2Tours` o `IconListItem`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+El frontmatter requerido para ambos formatos está definido en `src/content.config.ts`.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-# turismo-peru
+Documentación: [Markdown en Astro](https://docs.astro.build/en/guides/markdown-content/) y [colecciones de contenido](https://docs.astro.build/en/guides/content-collections/).

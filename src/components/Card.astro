@@ -9,9 +9,19 @@ interface Props {
   href: string;
   image: ImageMetadata;
   alt: string;
+  headingLevel?: "h2" | "h3";
 }
 
-const { title, duration, category, href, image, alt } = Astro.props as Props;
+const {
+  title,
+  duration,
+  category,
+  href,
+  image,
+  alt,
+  headingLevel = "h2",
+} = Astro.props as Props;
+const HeadingTag = headingLevel;
 ---
 
 <article
@@ -24,8 +34,8 @@ const { title, duration, category, href, image, alt } = Astro.props as Props;
         src={image}
         alt={alt}
         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        widths={[320, 640, 800]}
-        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        widths={[320, 480, 640, 800, 960, 1200]}
+        sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 4rem) / 3), (min-width: 768px) calc((100vw - 3rem) / 2), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
         decoding="async"
         loading="lazy"
         fetchpriority="low"
@@ -54,9 +64,9 @@ const { title, duration, category, href, image, alt } = Astro.props as Props;
         </div>
 
         <!-- Title -->
-        <h2 class="text-base md:text-lg font-bold text-secondary leading-snug">
+        <HeadingTag class="text-base md:text-lg font-bold text-secondary leading-snug">
           {title}
-        </h2>
+        </HeadingTag>
       </div>
 
       <!-- Bottom row: accent line + CTA -->

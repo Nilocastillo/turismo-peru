@@ -1,7 +1,7 @@
 ---
 interface Props {
   type?: string;
-  data: Record<string, any>;
+  data: Record<string, unknown>;
 }
 
 const { type = "WebSite", data } = Astro.props;
@@ -11,6 +11,9 @@ const schema = {
   "@type": type,
   ...data,
 };
+
+// Prevent an unexpected `</script>` sequence from terminating the JSON-LD tag.
+const serializedSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={serializedSchema} />

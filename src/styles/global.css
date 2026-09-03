@@ -7,6 +7,10 @@
   --color-secondary: #0d1725;
 }
 
+@theme inline {
+  --font-sans: var(--font-outfit);
+}
+
 /* Prevent horizontal scroll on mobile — clip is stronger than hidden
    and does NOT create a new scroll container (no sticky issues) */
 html,
@@ -20,7 +24,7 @@ html {
 }
 
 body {
-  font-family: "Outfit Variable", sans-serif;
+  font-family: var(--font-outfit);
 }
 
 :target {

@@ -1,3 +1,7 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
 <footer class="bg-secondary relative">
   <!-- Top accent line -->
   <div class="h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -10,8 +14,8 @@
           src="/agencia-viajes-registrada.svg"
           alt="Agencia de Viajes y Turismo Registrada"
           class="h-16 w-auto object-contain"
-          width="500"
-          height="60"
+          width="333"
+          height="135"
           loading="lazy"
           decoding="async"
         />
@@ -128,7 +132,7 @@
     <!-- Bottom bar -->
     <div class="mt-14 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p class="text-xs text-white/50">
-        &copy; 2026 <a href="https://www.turismoperu.com.pe" class="text-white/50 hover:text-primary-accessible transition-colors">Turismo Perú Consultores</a>. Todos los derechos reservados.
+        &copy; {currentYear} <a href="https://www.turismoperu.com.pe" class="text-white/50 hover:text-primary-accessible transition-colors">Turismo Perú Consultores</a>. Todos los derechos reservados.
       </p>
       <div class="flex items-center gap-2 px-3 py-1.5 border border-white/5 rounded">
         <span class="text-[10px] font-semibold tracking-wider text-white/50 uppercase">RUC</span>
