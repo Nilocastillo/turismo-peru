@@ -8,14 +8,27 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_headers.c>
-  Header always set Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0"
-  Header always set Pragma "no-cache"
-  Header always set Expires "0"
-  Header always unset ETag
-</IfModule>
+  # Las páginas y los archivos de control siempre deben consultarse de nuevo.
+  <FilesMatch "\.(?:html?|json|xml|txt)$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
 
-<IfModule mod_expires.c>
-  ExpiresActive Off
+  # Recursos públicos sin hash: 1 día en navegador y 7 días en Cloudflare.
+  <FilesMatch "\.(?:css|m?js|jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|webm|mp4|pdf)$">
+    Header always set Cache-Control "public, max-age=86400, s-maxage=604800"
+    Header always unset Pragma
+    Header always unset Expires
+  </FilesMatch>
+
+  # Astro genera nombres versionados dentro de /_astro/: pueden ser inmutables.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_astro/" astro_hashed_asset
+    Header always set Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable" env=astro_hashed_asset
+  </IfModule>
+
+  Header always unset ETag
 </IfModule>
 
 FileETag None
